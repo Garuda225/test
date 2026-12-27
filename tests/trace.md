@@ -265,10 +265,26 @@ Các module chuyên biệt đảm nhiệm những phép tính và phân tích t�
 
 ## 11. Cấu trúc thư mục kết quả
 
-Thư mục `results/` được tổ chức thành hai nhóm kết quả: bảng dữ liệu thực nghiệm và biểu đồ.
+Thư mục `results/` lưu trữ các kết quả được tạo ra trong quá trình thực nghiệm. Các kết quả được tổ chức thành ba nhóm: tệp kết quả nền và metadata, bảng dữ liệu thực nghiệm, biểu đồ trực quan hóa.
+
+Cấu trúc thư mục:
 
 ```text
 results/
+├── config_used.yaml
+├── ket_qua.csv
+├── injection_log.json
+├── run_meta.json
+├── fp16_logits.pt
+├── fp16_metrics.json
+├── fp16_predictions.pt
+├── fp16_weight_stats.csv
+├── fp32_logits.pt
+├── fp32_metrics.json
+├── fp32_predictions.pt
+├── fp32_stability.json
+├── tensor_stats_clean.csv
+│
 ├── tables/
 │   ├── pt_vs_pc_on_outliers.csv
 │   ├── channel_error_detail.csv
@@ -287,29 +303,52 @@ results/
     └── cx3_bert_encoder_layer_1_output_dense_k*.png
 ```
 
-### 11.1. Tables
+### 11.1. Kết quả nền và metadata
 
-Thư mục `results/tables/` lưu 7 bảng dữ liệu định lượng:
+Các tệp nằm trực tiếp trong `results/` lưu thông tin cấu hình, metadata của lần chạy, nhật ký thực nghiệm và kết quả đánh giá mô hình.
 
 | Tệp kết quả | Nội dung |
 |---|---|
-| `pt_vs_pc_on_outliers.csv` | Kết quả so sánh Per-Tensor và Per-Channel trong các thí nghiệm outlier |
-| `channel_error_detail.csv` | Sai số chi tiết theo output channel |
-| `channel_error_summary.csv` | Thống kê tổng hợp sai số theo channel |
-| `single_layer_output_error.csv` | Sai số đầu ra của một lớp Linear |
-| `cx2_spread_rows.csv` | Kết quả thí nghiệm CX2 - Spread rows |
-| `cx3_same_column.csv` | Kết quả thí nghiệm CX3 - Same column |
-| `bootstrap_pc_vs_pt.csv` | Kết quả phân tích độ bất định bằng Paired Bootstrap |
+| `config_used.yaml` | Bản cấu hình được sử dụng trong lần chạy thực nghiệm, phục vụ đối chiếu các tham số đã thiết lập. |
+| `ket_qua.csv` | Bảng tổng hợp kết quả thực nghiệm của các phương pháp và cấu hình được khảo sát. |
+| `injection_log.json` | Nhật ký quá trình chèn outlier, lưu thông tin các lần chèn và cấu hình liên quan. |
+| `run_meta.json` | Metadata của lần chạy, bao gồm thời điểm thực nghiệm, cấu hình, môi trường và thông tin tổng hợp quá trình chạy. |
+| `fp16_logits.pt` | Logits của mô hình FP16 trên tập dữ liệu đánh giá. |
+| `fp16_metrics.json` | Các chỉ số đánh giá mô hình FP16. |
+| `fp16_predictions.pt` | Nhãn dự đoán của mô hình FP16. |
+| `fp16_weight_stats.csv` | Thống kê trọng số của mô hình FP16. |
+| `fp32_logits.pt` | Logits của mô hình FP32 trên tập dữ liệu đánh giá. |
+| `fp32_metrics.json` | Các chỉ số đánh giá mô hình FP32. |
+| `fp32_predictions.pt` | Nhãn dự đoán của mô hình FP32. |
+| `fp32_stability.json` | Kết quả kiểm tra tính ổn định của mô hình FP32. |
+| `tensor_stats_clean.csv` | Thống kê các tensor trọng số của mô hình sạch trước khi thực hiện các thí nghiệm lượng tử hóa. |
 
-### 11.2. Figures
+### 11.2. Tables
 
-Thư mục `results/figures/` lưu các biểu đồ được tạo từ dữ liệu thực nghiệm:
+Thư mục `results/tables/` lưu bảy bảng dữ liệu định lượng phục vụ phân tích và so sánh kết quả thực nghiệm.
 
-- Hai biểu đồ MSE theo output channel tương ứng với hai lớp mục tiêu.
-- Các biểu đồ CX2 thể hiện ảnh hưởng của số lượng hàng chứa outlier.
-- Các biểu đồ CX3 thể hiện ảnh hưởng của outlier tập trung trong cùng một cột.
+| Tệp kết quả | Nội dung |
+|---|---|
+| `pt_vs_pc_on_outliers.csv` | Kết quả so sánh Per-Tensor và Per-Channel trong các thí nghiệm có chèn outlier. |
+| `channel_error_detail.csv` | Sai số chi tiết theo từng output channel. |
+| `channel_error_summary.csv` | Thống kê tổng hợp sai số theo output channel. |
+| `single_layer_output_error.csv` | Sai số đầu ra của một lớp Linear sau lượng tử hóa. |
+| `cx2_spread_rows.csv` | Kết quả thí nghiệm CX2 - Spread rows, khảo sát ảnh hưởng của số lượng hàng chứa outlier. |
+| `cx3_same_column.csv` | Kết quả thí nghiệm CX3 - Same column, khảo sát ảnh hưởng của outlier tập trung trong cùng một cột. |
+| `bootstrap_pc_vs_pt.csv` | Kết quả phân tích độ bất định bằng phương pháp Paired Bootstrap khi so sánh Per-Channel và Per-Tensor. |
 
-Các biểu đồ được lưu dưới định dạng PNG và được phân chia theo lớp mục tiêu, loại thí nghiệm và giá trị kappa.
+### 11.3. Figures
+
+Thư mục `results/figures/` lưu các biểu đồ trực quan hóa kết quả thực nghiệm dưới định dạng PNG.
+
+Các nhóm biểu đồ gồm:
+
+- **Channel MSE:** Hai biểu đồ thể hiện MSE theo output channel tương ứng với hai lớp Linear mục tiêu.
+- **CX2 - Spread rows:** Các biểu đồ khảo sát ảnh hưởng của số lượng hàng chứa outlier đối với sai số lượng tử hóa.
+- **CX3 - Same column:** Các biểu đồ khảo sát ảnh hưởng của việc tập trung outlier trong cùng một cột.
+
+Các biểu đồ được phân chia theo lớp mục tiêu, loại thí nghiệm và giá trị kappa để thuận tiện cho việc đối chiếu và phân tích kết quả.
+
 
 ## 12. Phạm vi và nguyên tắc truy vết
 
