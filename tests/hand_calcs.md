@@ -1,4 +1,4 @@
-# Ghi chú tính tay --- INT8 Per-Channel
+# Ghi chú tính tay --- INT8
 
 Với ma trận trọng số của một lớp `nn.Linear` trong PyTorch, quy ước kích
 thước là:
