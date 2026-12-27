@@ -208,16 +208,8 @@ $$
 Như vậy:
 
 $$
-\mathbf{s} =
-\begin{bmatrix}
-s_0 \\
-s_1
-\end{bmatrix}
-=
-\begin{bmatrix}
-2/127 \\
-100/127
-\end{bmatrix}
+\mathbf{s} = (s_0, s_1)^T
+= \left(\frac{2}{127}, \frac{100}{127}\right)^T
 $$
 
 Hàng thứ nhất không còn bị chi phối bởi giá trị lớn nhất ở hàng thứ hai.
