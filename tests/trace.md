@@ -166,7 +166,7 @@ Các tham số thực nghiệm được lấy từ `config.yaml`:
 Chênh lệch sai số được xác định theo:
 
 $$
-\Delta = \operatorname{MSE}_{PT} - \operatorname{MSE}_{PC}
+\Delta = \mathrm{MSE}_{PT} - \mathrm{MSE}_{PC}
 $$
 
 Trong đó:
