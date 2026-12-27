@@ -171,8 +171,8 @@ $$
 
 Trong đó:
 
-- \(\Delta > 0\): Per-Channel có MSE thấp hơn Per-Tensor.
-- \(\Delta < 0\): Per-Tensor có MSE thấp hơn Per-Channel.
+- Khi \(\Delta > 0\): Per-Channel có MSE thấp hơn Per-Tensor.
+- Khi \(\Delta < 0\): Per-Tensor có MSE thấp hơn Per-Channel.
 - Khoảng tin cậy không chứa 0: kết quả Bootstrap cho thấy chênh lệch có dấu khác 0 ở mức tin cậy tương ứng.
 
 Bootstrap được thực hiện theo cặp trên các output channel tương ứng giữa hai phương pháp.
